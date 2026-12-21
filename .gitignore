@@ -6,3 +6,4 @@ desktop.ini
 large_files_for_zenodo/*.pkl
 large_files_for_zenodo/embeddings/
 physionet/
+large_files_for_zenodo/*.npz

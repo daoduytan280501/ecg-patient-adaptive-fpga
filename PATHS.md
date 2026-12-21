@@ -19,5 +19,11 @@ Before re-running a script, replace these paths with the repository locations be
 | `/mnt/user-data/uploads/ECG_FPGA_1DCNN/planA/06_eval/...` | External, blind and baseline results | `results/external_rev5c/`, `results/blind_edb/`, `results/baselines_exp4/` |
 | `/home/claude/planA_rev5/board_out/` | Board session results | `results/board/` |
 | `/home/claude/bspc/figs/` (figure output) | Figures of the paper | any output folder |
+| `/home/claude/w/repo/ecg-patient-adaptive-fpga` | This repository (revision-1 scripts) | repository root |
+| `/home/claude/w/zen/large_files_for_zenodo/` | Large derived files | `large_files_for_zenodo/` |
+| `/home/claude/w/rev1/out_rev1_20261217` | Revision-1 post-hoc results | `results/revision1_posthoc/out_rev1_20261217/` |
+| `/home/claude/w/rev1/ds1_exp4_cache.npz` | DS1 cache for anchor resampling | `large_files_for_zenodo/ds1_exp4_cache.npz` (Zenodo) or rebuild with `experiments/revision1_posthoc/ds1_build.py` |
+| `/home/claude/w/rev/figs/` | Figures of the revised paper | any output folder |
+| `H:/My Drive/...` arguments of `run_p13.py` | MIT-BIH records and output folder of the backbone experiment | pass your own paths with `--mitdb` and `--out` |
 
 Example: `export PYTHONPATH=$PWD/adaptation` (Linux) or `$env:PYTHONPATH="$PWD\adaptation"` (PowerShell).

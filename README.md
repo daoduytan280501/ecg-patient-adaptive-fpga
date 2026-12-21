@@ -2,7 +2,9 @@
 
 Code, locked protocol and result files for the article
 
-> D.-T. Dao, T. V. Le, *Robust and Energy-Efficient Patient-Adaptive ECG Classification Through FPGA–ARM Co-Design*, submitted to Biomedical Signal Processing and Control, 2026.
+> D.-T. Dao, T. V. Le, *Patient-Adaptive ECG Classification on an FPGA–ARM SoC: Record-Level Robustness and Hardware Evaluation*, Biomedical Signal Processing and Control, under review (revision 1, December 2026).
+>
+> The submitted version was titled *Robust and Energy-Efficient Patient-Adaptive ECG Classification Through FPGA–ARM Co-Design* (release `v1.0-bspc-submission`).
 
 A bit-exact 8-bit dual-branch 1D-CNN accelerator runs on the programmable logic of a Kria KV260. Only its output layer
 (128 int8 weights and four 32-bit biases, 144 bytes) is writable over AXI4-Lite. The ARM Cortex-A53 computes a patient-specific
@@ -91,3 +93,30 @@ The board notebooks run on a Kria KV260 with PYNQ and the files in `hardware/viv
 
 Code: MIT (see `LICENSE`). Please cite the article (see `CITATION.cff`).
 The PhysioNet databases are subject to their own licences.
+
+## Revision 1 (release `v1.1-bspc-revision1`, December 2026)
+
+The analyses added in response to the peer review are in the folders below. They followed protocol addenda that were hashed before they were run (`protocol/revision1/`), and no configuration of the submitted version was reselected. All files of release `v1.0-bspc-submission` are unchanged.
+
+| Paper item (revised manuscript) | Script | Result file |
+|---|---|---|
+| Record-wise macro-F1, harm-threshold curves (Fig. 5, Table S6), effect sizes (Table 10), direct comparisons (Table S5), harm counts GA-R vs. fair baseline (Table 12), blind test by lead group (Table 15), N/S/V (Table S10), SDs (Table 9) | `experiments/revision1_posthoc/run_rev1_posthoc.py` | `results/revision1_posthoc/out_rev1_20261217/P1`–`P9_*.csv` |
+| Oracle output layer (Section 6.4, Table S17) | `run_P10_oracle.py` | `P10_oracle_*.csv` |
+| Anchor resampling (Table S16) | `ds1_build.py`, `run_P11_anchor_resample.py` | `P11_anchor_resample.csv` |
+| Representative records (Fig. 7) | `run_P12_records.py`, `paper/make_figs_rev1.py` | `P12_records_seed3.json` |
+| Patient-level harm counts (Table 12) | `run_P14_patient_level.py`, `verify_incart_patients.py` | `P14_patient_level.csv` |
+| DS1-selected residual backbone (Table 16, Table S18) | `experiments/revision1_strong_backbone/run_p13.py` | `results/revision1_strong_backbone/` |
+| Board measurements of December 2026 (Table 17, Table S1) | `hardware/pynq/session3_rev1_20261217/` | `results/board/f2a_rev1_bspc_board_20261217.json` |
+| Figures 4, 5 and 7 | `paper/make_figs_rev1.py` | -- |
+
+Protocol digests (Table S21):
+
+| File | SHA-256 |
+|---|---|
+| `protocol_rev1_posthoc_20261217.md` | `6a7512d644b07355a0fb456c8669a920089e7d8144a66a30cda81f92bf1f78ce` |
+| `protocol_rev1_posthoc_addendum1_20261217.md` | `77c7f81aa8d1c5c352e883ad273ff9ea6400b543e0239f59d9894ed79e167772` |
+| `protocol_rev1_posthoc_addendum2_20261217.md` | `9a79a95d749e308dfb0ef32d6fb791a3740acc1d730b4bbc7ac13d44e28df80c` |
+| `protocol_rev1_posthoc_addendum3_20261220.md` | `3070177056205d998a3a4b158311b748cd19814b3520ba05ef2ac04db9cfa65b` |
+| `protocol_P13_strong_backbone_20261217.md` | `3309ec866168739a60e4f051aafb43cf95ad2b7c21ea611f54c92b5f8e92369f` |
+
+`SHA256SUMS_revision1.txt` lists the digests of all files added in this release. The DS1 cache used by `run_P11_anchor_resample.py` (`ds1_exp4_cache.npz`) can be rebuilt with `ds1_build.py` and is also archived on Zenodo (new version of the record).

@@ -1,0 +1,31 @@
+{
+ "selection": {
+  "cv_macroF1": {
+   "f2": 0.47481281887101334,
+   "f2wide": 0.5098122312572796,
+   "resnet": 0.5343154614542137
+  },
+  "cv_macroF1_with_offset": {
+   "f2": 0.5114073696444669,
+   "f2wide": 0.5486728357916457,
+   "resnet": 0.6028363562391068
+  },
+  "chosen": "resnet",
+  "chosen_beats_f2": true,
+  "params": {
+   "f2": 54772,
+   "f2wide": 146372,
+   "resnet": 549924
+  }
+ },
+ "seeds": [
+  1,
+  2,
+  3,
+  4,
+  5
+ ],
+ "device": "cuda",
+ "minutes": 74.12209751605988,
+ "quick": false
+}

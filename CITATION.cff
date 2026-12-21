@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code, please cite the article below."
-title: "Code and results for: Robust and Energy-Efficient Patient-Adaptive ECG Classification Through FPGA-ARM Co-Design"
+title: "Code and results for: Patient-Adaptive ECG Classification on an FPGA-ARM SoC: Record-Level Robustness and Hardware Evaluation"
 authors:
   - family-names: Dao
     given-names: Duy-Tan
@@ -8,6 +8,6 @@ authors:
   - family-names: Le
     given-names: Thuan Van
     affiliation: "Phenikaa University"
-version: "1.0"
-date-released: 2026-11-12
+version: "1.1"
+date-released: 2026-12-21
 license: MIT
